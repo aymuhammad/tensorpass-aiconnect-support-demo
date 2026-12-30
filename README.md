@@ -44,3 +44,16 @@ from a support perspective: first-run setup, visitor experience without
 AI Wallet, and how clearly failures/escalation are explained.
 
 Author: Auwal Yahaya (@aymuhammad)
+
+
+## Finding: TensorPass unreachable on a Nigerian mobile network
+
+On a Nigerian mobile network (Android Chrome), the Netlify demo loads and
+the inline chat is visible, but asking a question gives "TensorPass could
+not be reached. Check your internet connection, then try again." On the
+same network, github.com and netlify.app open, while tensorpass.app and
+aymuhammad.github.io are unreachable. The same demo answers with free
+answers from another network, so the demo and site key work; the visitor
+gets no guidance or fallback contact when the TensorPass service itself
+cannot be reached. Filed as
+https://github.com/tensorpass/aiconnect/issues/2234
