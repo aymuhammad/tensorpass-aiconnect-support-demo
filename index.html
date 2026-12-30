@@ -2,12 +2,23 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Support Desk Demo — AI Connect</title>
 <style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#17202a}h1{line-height:1.2}.card{border:1px solid #d5dbdb;border-radius:12px;padding:20px;margin:16px 0}code{background:#f2f3f4;padding:2px 6px;border-radius:6px}</style>
-<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_1XlLwo5IlgqNG4-7nPcRAVWr" defer></script>
+<script>
+// Public TensorPass site keys, one per host this demo is deployed on.
+var siteKeys = {
+  'tensorpass-aiconnect-support-demo.netlify.app': 'tpk_m3QtccdaNxeBa0v4Cr1VKmv1',
+  'aymuhammad.github.io': 'tpk_1XlLwo5IlgqNG4-7nPcRAVWr'
+};
+var s = document.createElement('script');
+s.src = 'https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js';
+s.dataset.siteKey = siteKeys[location.hostname] || siteKeys['tensorpass-aiconnect-support-demo.netlify.app'];
+s.defer = true;
+document.head.appendChild(s);
+</script>
 </head><body>
 <h1>Support Desk Demo</h1>
 <p>A small help-centre page built with TensorPass AI Connect. Visitors ask support questions in the chat; answers run on each visitor's own AI account, so the site holds no provider key and pays nothing per answer.</p>
 <div class="card"><h2>Common topics</h2><ul><li>Resetting a password</li><li>Checking an order or ticket status</li><li>Opening hours and contact options</li><li>Escalating to a human agent</li></ul>
 <p>Try asking the chat: "How do I reset my password?" or "How do I reach a human?"</p></div>
-<div class="card"><h2>Setup</h2><p>1. Get a site key: <code>npx @tensorpass/aiconnect site-key your-domain.example</code></p><p>2. This demo's public site key for aymuhammad.github.io is already set in the script tag.</p><p>3. Serve this folder over HTTPS or localhost.</p></div>
+<div class="card"><h2>Setup</h2><p>1. Get a site key: <code>npx @tensorpass/aiconnect site-key your-domain.example</code></p><p>2. This demo's public site keys for its Netlify and GitHub Pages hosts are already set in the page.</p><p>3. Serve this folder over HTTPS or localhost.</p></div>
 <aiconnect-chat variant="popup" system="You are a friendly support assistant for this demo help centre. Answer questions about password resets, ticket status, opening hours and escalation to a human. Be concise, and say when a human agent is needed."></aiconnect-chat>
 </body></html>
